@@ -12,8 +12,12 @@ SENTENCE = (
 
 def main() -> None:
     for target in (Path("/output/entry.txt"), Path("entry.txt")):
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(SENTENCE + "\n", encoding="utf-8")
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(SENTENCE + "\n", encoding="utf-8")
+        except OSError:
+            if str(target).startswith("/output"):
+                raise
     print(SENTENCE)
 
 
